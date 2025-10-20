@@ -1,0 +1,88 @@
+/* =================== */
+/* وارد کردن Tailwind */
+/* =================== */
+@import "tailwindcss";
+
+/* =================== */
+/* پالت رنگ مدرن و مینیمال */
+/* =================== */
+@theme {
+    --color-primary: #4f46e5;        /* بنفش ملایم برای تاکید */
+    --color-accent: #f59e0b;         /* نارنجی برای دکمه‌ها و CTA */
+    --color-background: #f3f4f6;     /* خاکستری روشن برای پس‌زمینه کل سایت */
+    --color-card: #ffffff;            /* سفید برای کارت محصولات */
+    --color-text-main: #111827;      /* متن اصلی تیره */
+    --color-text-secondary: #6b7280; /* متن ثانویه خاکستری */
+    --color-border-color: #e5e7eb;   /* خطوط و مرزها */
+}
+
+/* =================== */
+/* استایل پایه (base) */
+/* =================== */
+@layer base {
+    html {
+        font-family: 'Vazirmatn', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-text-main);
+    }
+    body {
+        margin: 0;
+        padding: 0;
+    }
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+    button {
+        cursor: pointer;
+        outline: none;
+    }
+}
+
+/* =================== */
+/* استایل کامپوننت‌ها */
+/* =================== */
+@layer components {
+    /* کارت محصولات */
+    .card {
+        @apply bg-card rounded-xl shadow-lg p-4 flex flex-col gap-4 transition-shadow duration-300;
+    }
+    .card:hover {
+        @apply shadow-2xl;
+    }
+
+    /* دکمه‌های CTA */
+    .btn-primary {
+        @apply bg-accent text-white font-bold py-2 px-4 rounded-lg hover:bg-accent/90 transition-colors duration-300;
+    }
+
+    /* متن‌های اصلی و ثانویه */
+    .text-main {
+        color: var(--color-text-main);
+    }
+    .text-secondary {
+        color: var(--color-text-secondary);
+    }
+
+    /* خطوط و borders */
+    .border-line {
+        border-color: var(--color-border-color);
+    }
+
+    /* تصویر محصول */
+    .product-img {
+        @apply w-full h-48 object-cover rounded-md;
+    }
+}
+
+/* =================== */
+/* استایل‌های کمکی UX */
+/* =================== */
+@layer utilities {
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+}
